@@ -19,10 +19,13 @@ if __name__ == "__main__":
     parser.add_argument("price", type=float, help="Price of one spool")
     parser.add_argument("--spool-grams", type=float, default=1000)
     parser.add_argument("--copies", type=int, default=1, help="Number of identical prints")
+    parser.add_argument("--waste", type=float, default=0, help="Extra material as a percentage")
     args = parser.parse_args()
     if args.copies < 1:
         parser.error("Specify at least one copy")
+    if not isfinite(args.waste) or args.waste < 0:
+        parser.error("Waste must be a finite nonnegative percentage")
     try:
-        print(f"{cost(args.grams * args.copies, args.price, args.spool_grams):.2f}")
+        print(f"{cost(args.grams * args.copies * (1 + args.waste / 100), args.price, args.spool_grams):.2f}")
     except ValueError as error:
         parser.error(str(error))
