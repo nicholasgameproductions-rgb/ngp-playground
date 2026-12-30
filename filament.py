@@ -1,0 +1,25 @@
+"""Estimate material cost from a slicer's weight in grams."""
+from math import isfinite
+
+
+def cost(grams, price_per_spool, spool_grams=1000):
+    """Return material cost in the same currency as the spool price."""
+    if not all(map(isfinite, (grams, price_per_spool, spool_grams))):
+        raise ValueError("Inputs must be finite")
+    if grams < 0 or price_per_spool < 0 or spool_grams <= 0:
+        raise ValueError("Use nonnegative weight and price, and positive spool size")
+    return grams / spool_grams * price_per_spool
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("grams", type=float)
+    parser.add_argument("price", type=float, help="Price of one spool")
+    parser.add_argument("--spool-grams", type=float, default=1000)
+    args = parser.parse_args()
+    try:
+        print(f"{cost(args.grams, args.price, args.spool_grams):.2f}")
+    except ValueError as error:
+        parser.error(str(error))
