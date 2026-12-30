@@ -16,3 +16,11 @@ Use `--spool-grams 500` for a half-kilo spool. Enter the price of the whole spoo
 Skip the waste allowance if your slicer already includes it. Estimates exclude electricity and labor.
 
 Run the test suite with `python -m unittest`.
+
+
+## Public PR tracker
+
+Run `python tracker.py nicholasgameproductions-rgb` or substitute any GitHub username.
+The script sends the username to GitHub's public REST search API and counts merged pull requests.
+No token is needed. Private work, indexing delays and GitHub's award rules may affect the estimate.
+The profile itself is authoritative. [Community tier reference](https://github.com/Schweinepriester/github-profile-achievements).
