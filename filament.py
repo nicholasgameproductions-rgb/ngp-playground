@@ -18,8 +18,11 @@ if __name__ == "__main__":
     parser.add_argument("grams", type=float)
     parser.add_argument("price", type=float, help="Price of one spool")
     parser.add_argument("--spool-grams", type=float, default=1000)
+    parser.add_argument("--copies", type=int, default=1, help="Number of identical prints")
     args = parser.parse_args()
+    if args.copies < 1:
+        parser.error("Specify at least one copy")
     try:
-        print(f"{cost(args.grams, args.price, args.spool_grams):.2f}")
+        print(f"{cost(args.grams * args.copies, args.price, args.spool_grams):.2f}")
     except ValueError as error:
         parser.error(str(error))
