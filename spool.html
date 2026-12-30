@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spool check · NGP</title>
+<style>
+*{box-sizing:border-box}body{background:#101516;color:#eef5f3;font:16px system-ui;margin:0}
+main{max-width:630px;margin:auto;padding:6vh 6%}small{color:#bded81;letter-spacing:.16em}
+h1{font-size:44px;letter-spacing:-2px;margin:12px 0 24px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{min-width:0;color:#bfd0cc;font-size:14px}
+input:invalid{border-color:salmon}input{display:block;width:100%;background:#1b2425;color:white;border:1px solid #435352;padding:12px;border-radius:8px;font:20px system-ui;margin-top:6px}
+output{display:block;background:#bded81;color:#172412;border-radius:14px;padding:22px;margin-top:26px}
+strong{font-size:38px;display:block}meter{display:block;width:100%;margin:12px 0}p{line-height:1.5;color:#acc0bc}
+</style>
+<main><small>NGP / PRINT TOOLS</small><h1>Spool check</h1>
+<form id="inputs">
+<label>Print weight (g)<input type="number" required min="0" step="any" value="125"></label>
+<label>Copies<input type="number" required min="1" step="1" value="1"></label>
+<label>Spool price ($)<input type="number" required min="0" step="any" value="20"></label>
+<label>Full spool (g)<input type="number" required min="0.001" step="any" value="1000"></label>
+<label>Waste (%)<input type="number" required min="0" step="any" value="0"></label>
+<label>Remaining (g)<input type="number" required min="0" step="any" value="500"></label>
+</form>
+<output id="result" aria-live="polite"></output>
+<p>Use the weight of one print from your slicer. Enter zero waste if supports and purge are already included. Material cost only.</p>
+</main>
+<script>
+const form = document.querySelector('form');
+const result = document.querySelector('output');
+function update() {
+  const [grams, copies, price, spool, waste, remaining] =
+    Array.from(form.elements, field => field.valueAsNumber);
+  const need = grams * copies * (1 + waste / 100);
+  const cost = need / spool * price;
+  if (!form.checkValidity() || !Number.isFinite(cost)) {
+    result.textContent = 'Check the highlighted fields and amounts.';
+    return;
+  }
+  const delta = remaining - need;
+  const status = delta < 0 ? 'Short by ' : 'Left over: ';
+  result.innerHTML = '<strong>$' + cost.toFixed(2) + '</strong>' +
+    need.toFixed(2) + ' g required · ' + status + Math.abs(delta).toFixed(2) + ' g';
+}
+form.addEventListener('input', update);
+form.addEventListener('submit', event => event.preventDefault());
+update();
+</script></html>
