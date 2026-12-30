@@ -1,5 +1,7 @@
 # NGP Playground
 
+**[Download Spool Check](https://github.com/nicholasgameproductions-rgb/ngp-playground/raw/refs/heads/main/spool.html)** and open the saved HTML file in your browser. No Python, installation or internet connection required after download. Enter the remaining filament weight to see if you can finish a batch.
+
 ## Filament cost calculator
 
 Use Python 3.8+ from this folder. On Windows you can substitute `py` for `python`.
